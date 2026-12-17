@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Wallpaper setup · CrewAutoPilot</title>
+  <meta name="description" content="How to set up automatic Work focus wallpaper switching for CrewAutoPilot on iPhone and iPad.">
+  <style>
+    :root {
+      --bg: #f5f5f7; --card: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --line: #d2d2d7;
+      --accent: #0a66d9; --accent-soft: #e8f1fd; --warn: #8a5a00; --warn-soft: #fff4dc; --ok: #1d7a3a; --ok-soft: #e6f6ea;
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000; --card: #1c1c1e; --text: #f5f5f7; --muted: #a1a1a6; --line: #38383a;
+        --accent: #4c9bff; --accent-soft: #10233d; --warn: #ffcc66; --warn-soft: #33270d; --ok: #6fdc8c; --ok-soft: #12291a;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 18px 64px; }
+    header { margin-bottom: 24px; }
+    .app { color: var(--accent); font-weight: 600; font-size: 15px; letter-spacing: .02em; text-transform: uppercase; margin: 0 0 6px; }
+    h1 { font: 700 clamp(30px, 6vw, 40px)/1.1 -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .lede { color: var(--muted); margin: 0; font-size: 18px; }
+    h2 { font-size: 22px; margin: 36px 0 12px; letter-spacing: -0.01em; }
+
+    .video { background: var(--card); border-radius: var(--radius); padding: 10px; border: 1px solid var(--line); }
+    .video video { display: block; width: 100%; max-height: 78vh; border-radius: 10px; background: #000; }
+    .video .missing { display: none; padding: 28px 16px; text-align: center; color: var(--muted); }
+    .video.unavailable video { display: none; }
+    .video.unavailable .missing { display: block; }
+
+    .note { border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 16px; }
+    .note.warn { background: var(--warn-soft); color: var(--text); border-left: 4px solid var(--warn); }
+    .note.ok { background: var(--ok-soft); color: var(--text); border-left: 4px solid var(--ok); }
+    .note b:first-child { margin-right: 4px; }
+
+    ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: step; display: grid; gap: 12px; }
+    ol.steps > li {
+      counter-increment: step; position: relative; background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 16px 16px 16px 64px;
+    }
+    ol.steps > li::before {
+      content: counter(step); position: absolute; left: 16px; top: 14px; width: 34px; height: 34px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 700; font-size: 17px;
+    }
+    ol.steps h3 { margin: 4px 0 6px; font-size: 18px; }
+    ol.steps p { margin: 6px 0; }
+    ol.steps ul, ol.steps ol { margin: 8px 0 4px; padding-left: 20px; }
+    ol.steps li li { margin: 4px 0; }
+    .sub { font-weight: 600; margin-top: 12px !important; }
+    .path { font-weight: 600; white-space: nowrap; }
+    .btn { display: inline-block; font-weight: 600; padding: 0 6px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+    code { font: 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; }
+    .muted { color: var(--muted); }
+    footer { margin-top: 40px; color: var(--muted); font-size: 14px; text-align: center; }
+    @media (max-width: 420px) { ol.steps > li { padding-left: 16px; padding-top: 58px; } ol.steps > li::before { top: 14px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="app">CrewAutoPilot</p>
+    <h1>Wallpaper setup</h1>
+    <p class="lede">Set up a Work focus wallpaper that CrewAutoPilot can update automatically, with your normal wallpaper back whenever the Work focus is off.</p>
+  </header>
+
+  <h2 id="video">Watch the walkthrough</h2>
+  <div class="video" id="videoBox">
+    <video controls playsinline preload="metadata">
+      <source src="setup.mp4" type="video/mp4">
+      <source src="setup.mov" type="video/quicktime">
+    </video>
+    <p class="missing">The walkthrough video is coming soon. Follow the written steps below in the meantime.</p>
+  </div>
+
+  <h2 id="steps">Step by step</h2>
+  <div class="note warn"><b>Before you start:</b> work through the steps in order. You'll switch between CrewAutoPilot, the iOS Settings app and the Shortcuts app.</div>
+
+  <ol class="steps">
+    <li>
+      <h3>Open CrewAutoPilot</h3>
+    </li>
+
+    <li>
+      <h3>Download the two shortcuts</h3>
+      <p>In CrewAutoPilot, go to <span class="path">Settings › Shortcuts Setup</span> and download both shortcuts from the links provided.</p>
+      <p>You may be prompted to press <span class="btn">Open</span> then <span class="btn">Add Shortcut</span>.</p>
+      <div class="note warn"><b>Don't</b> open, run or edit the shortcuts yet.</div>
+    </li>
+
+    <li>
+      <h3>Check your Work focus</h3>
+      <p>Go to iOS <span class="path">Settings › Focus</span>. Make sure there is a <b>Work</b> focus and that it's set up: it shouldn't show a "Set up" prompt.</p>
+    </li>
+
+    <li>
+      <h3>Create the Work wallpaper</h3>
+      <p>Go to iOS <span class="path">Settings › Wallpaper</span>, then:</p>
+      <ol>
+        <li>Tap <span class="btn">Add New Wallpaper</span>.</li>
+        <li>Tap the <span class="btn">Photos</span> button along the top row (top left).</li>
+        <li>Choose any photo for the Lock Screen. CrewAutoPilot replaces it later.</li>
+        <li>Tap <span class="btn">Add</span> (top right).</li>
+        <li>Tap <span class="btn">Customise Home Screen</span>.</li>
+        <li>Tap <span class="btn">Photos</span> on the bottom menu and choose the photo you want as your Home Screen wallpaper.</li>
+        <li>Tap <span class="btn">Done</span> (top right), then <span class="btn">Done</span> again.</li>
+      </ol>
+    </li>
+
+    <li>
+      <h3>Link the wallpaper to the Work focus</h3>
+      <p>Go back to iOS <span class="path">Settings › Focus</span> and tap <b>Work</b>.</p>
+      <p>Under <b>Customise Screens</b>, tap the <b>left</b> <span class="btn">Choose</span> and select the wallpaper you just set up.</p>
+      <div class="note warn"><b>The left one!</b> The left Choose button is the Lock Screen.</div>
+    </li>
+
+    <li>
+      <h3>Turn the Work focus off</h3>
+      <p>Open Control Centre by swiping down from the top-right corner. <b>Work</b> should be on (highlighted). Tap it to turn it off (not highlighted).</p>
+    </li>
+
+    <li>
+      <h3>Set your everyday wallpaper</h3>
+      <p>Go to iOS <span class="path">Settings › Wallpaper</span>. Swipe back to the wallpaper pair you want when the Work focus <b>isn't</b> on, and tap <span class="btn">Set as Current</span>.</p>
+    </li>
+
+    <li>
+      <h3>Test the switching</h3>
+      <p>Open Control Centre and tap the <b>Work</b> focus on and off. Your wallpaper should change each time.</p>
+      <div class="note ok"><b>Working?</b> Carry on to the next step. If not, check steps 4 to 7 again.</div>
+    </li>
+
+    <li>
+      <h3>Set up the shortcuts</h3>
+      <p>Open the <b>Shortcuts</b> app.</p>
+
+      <p class="sub">The “CrewAutoPilot- Wallpaper” shortcut</p>
+      <ol>
+        <li>Edit the shortcut. Depending on your device, tap the three dots on the shortcut's tile, or tap <span class="btn">Edit</span>.</li>
+        <li>In the <b>second action</b> (<i>Set <u>Wallpaper</u> to "Latest Photos" for <u>Choose</u></i>), set the first and last variables:
+          <ul>
+            <li>Tap <b>Wallpaper</b> and select your Work focus wallpaper.</li>
+            <li>Tap <b>Choose</b> and select <b>Lock Screen</b>.</li>
+          </ul>
+        </li>
+        <li>In the <b>third action</b>, tap the first variable and select the <b>Work</b> focus.</li>
+        <li>Tap the back arrow (top left) to save and exit.</li>
+      </ol>
+
+      <p class="sub">The “CrewAutoPilot- Checkout” shortcut</p>
+      <ol>
+        <li>Edit the shortcut and check that the first action says <b>Turn Work Off</b>.</li>
+        <li>If it doesn't, tap the variable and select the <b>Work</b> focus.</li>
+        <li>Tap the back arrow (top left) to save and exit.</li>
+      </ol>
+    </li>
+
+    <li>
+      <h3>Test the shortcuts in CrewAutoPilot</h3>
+      <p>Go back to CrewAutoPilot and tap both <span class="btn">Test Shortcuts</span> buttons. Tap <span class="btn">Allow</span> when prompted.</p>
+      <div class="note ok"><b>All done.</b> The related tickboxes now appear on the main <span class="path">Home › Dashboard</span> screen.</div>
+    </li>
+  </ol>
+
+  <footer>CrewAutoPilot · Wallpaper setup</footer>
+</main>
+<script>
+  // Show the "coming soon" note until a video file (setup.mp4 or setup.mov) is uploaded next to this page.
+  (function () {
+    var box = document.getElementById("videoBox"), video = box.querySelector("video");
+    var sources = video.querySelectorAll("source"), last = sources[sources.length - 1];
+    function none() { box.classList.add("unavailable"); }
+    last.addEventListener("error", none);
+    video.addEventListener("error", none);
+    video.addEventListener("loadedmetadata", function () { box.classList.remove("unavailable"); });
+    // The browser may give up on a missing file before this script runs, so check its state too.
+    function check() { if (video.networkState === 3 && video.readyState === 0) none(); }
+    check(); setTimeout(check, 1500);
+  })();
+</script>
+</body>
+</html>
